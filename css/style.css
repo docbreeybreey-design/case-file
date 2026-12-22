@@ -1822,3 +1822,333 @@ button:focus-visible {
     background-size: cover;
     background-repeat: no-repeat;
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* =========================================
+   THE CASE FILES — MOBILE RESPONSIVENESS FIX
+========================================= */
+
+@media (max-width: 760px) {
+
+    html {
+        overflow-x: hidden;
+    }
+
+    body {
+        overflow-x: hidden;
+        width: 100%;
+    }
+
+    .section-container {
+        width: 90%;
+    }
+
+    /* HEADER */
+
+    .header-container {
+        width: 90%;
+        min-height: 70px;
+        gap: 12px;
+    }
+
+    .logo {
+        gap: 9px;
+    }
+
+    .logo-text {
+        font-size: 12px;
+        letter-spacing: 1.5px;
+    }
+
+    .logo-text small {
+        font-size: 8px;
+        letter-spacing: 2px;
+    }
+
+    .menu-toggle {
+        flex-shrink: 0;
+    }
+
+    .navbar {
+        top: 70px;
+        max-height: calc(100vh - 70px);
+        overflow-y: auto;
+    }
+
+    /* HERO */
+
+    .hero-section {
+        width: 100%;
+        min-height: auto;
+        min-height: 90svh;
+        padding: 125px 6% 75px;
+    }
+
+    .hero-content {
+        width: 100%;
+    }
+
+    .hero-content h1 {
+        font-size: clamp(38px, 10vw, 65px);
+        letter-spacing: 1px;
+        overflow-wrap: break-word;
+    }
+
+    .hero-description {
+        font-size: 14px;
+        line-height: 1.8;
+    }
+
+    .hero-buttons {
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .hero-buttons a {
+        width: 100%;
+    }
+
+    .hero-bottom-info {
+        gap: 15px;
+        margin-top: 40px;
+    }
+
+    /* SECTION HEADINGS */
+
+    .section-heading {
+        gap: 15px;
+    }
+
+    .section-heading h2 {
+        font-size: 27px;
+    }
+
+    /* FEATURED CASE */
+
+    .featured-card {
+        grid-template-columns: 1fr;
+        width: 100%;
+    }
+
+    .featured-image {
+        min-height: 260px;
+    }
+
+    .featured-content {
+        padding: 30px 20px;
+    }
+
+    .featured-content h3 {
+        font-size: 25px;
+        overflow-wrap: break-word;
+    }
+
+    .featured-details {
+        gap: 15px;
+    }
+
+    /* CHARACTERS */
+
+    .characters-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .character-card {
+        min-width: 0;
+        padding: 20px 14px;
+    }
+
+    .character-card h3 {
+        overflow-wrap: break-word;
+    }
+
+    /* CHAPTER LIBRARY */
+
+    .chapter-item {
+        align-items: flex-start;
+        gap: 12px;
+        padding: 17px 13px;
+        min-width: 0;
+    }
+
+    .chapter-info {
+        min-width: 0;
+    }
+
+    .chapter-info h4 {
+        font-size: 12px;
+        overflow-wrap: anywhere;
+    }
+
+    .chapter-info p {
+        font-size: 11px;
+        overflow-wrap: anywhere;
+    }
+
+    /* CASE DETAILS */
+
+    .case-details-section {
+        padding: 70px 5%;
+    }
+
+    .case-information-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .case-info-card {
+        padding: 22px 12px;
+        min-width: 0;
+    }
+
+    .case-info-card h3 {
+        overflow-wrap: anywhere;
+    }
+
+    .case-overview {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        padding: 25px 18px;
+    }
+
+    .case-overview-content h3 {
+        font-size: 24px;
+        overflow-wrap: break-word;
+    }
+
+    .stamp-circle {
+        width: 145px;
+        height: 145px;
+    }
+
+    .stamp-circle strong {
+        font-size: 2.5rem;
+    }
+
+    /* INVESTIGATION TIMELINE */
+
+    .timeline-list {
+        margin-left: 10px;
+    }
+
+    .timeline-item {
+        gap: 12px;
+        padding: 0 0 35px 20px;
+    }
+
+    .timeline-number {
+        font-size: 14px;
+        flex-shrink: 0;
+    }
+
+    .timeline-item h4 {
+        font-size: 14px;
+    }
+
+    .timeline-item p {
+        font-size: 13px;
+        overflow-wrap: anywhere;
+    }
+
+    /* EVIDENCE */
+
+    .evidence-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .evidence-card {
+        padding: 27px 22px;
+    }
+
+    /* WARNING */
+
+    .case-warning {
+        align-items: flex-start;
+        padding: 20px;
+    }
+
+    /* FOOTER */
+
+    .footer-content,
+    .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+}
+
+
+/* =========================================
+   EXTRA SMALL PHONES
+========================================= */
+
+@media (max-width: 380px) {
+
+    .logo-text {
+        font-size: 10px;
+    }
+
+    .logo-icon {
+        width: 34px;
+        height: 34px;
+    }
+
+    .characters-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .case-information-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-content h1 {
+        font-size: 37px;
+    }
+
+    .featured-content {
+        padding: 25px 17px;
+    }
+
+    .chapter-item {
+        gap: 9px;
+        padding: 15px 10px;
+    }
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
