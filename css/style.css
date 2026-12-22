@@ -1,0 +1,1824 @@
+/* =====================================================
+   THE CASE FILES
+   Complete Crime & Mystery Website Design
+   Theme: Dark Cinematic Investigation
+===================================================== */
+
+
+/* =====================================================
+   1. ROOT VARIABLES
+===================================================== */
+
+:root {
+    --background: #0B0D12;
+    --secondary-bg: #141821;
+    --card-bg: #1B202B;
+
+    --burgundy: #A6192E;
+    --burgundy-dark: #751525;
+    --burgundy-glow: rgba(166, 25, 46, 0.25);
+
+    --cream: #E8E1D5;
+    --muted: #A5A8B0;
+    --white: #FFFFFF;
+
+    --border: rgba(232, 225, 213, 0.12);
+
+    --heading-font: 'Cinzel', serif;
+    --body-font: 'DM Sans', sans-serif;
+    --reading-font: 'Cormorant Garamond', serif;
+
+    --transition: 0.35s ease;
+}
+
+
+/* =====================================================
+   2. GLOBAL RESET
+===================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+    background: var(--background);
+}
+
+body {
+    min-height: 100vh;
+    font-family: var(--body-font);
+    background: var(--background);
+    color: var(--cream);
+    line-height: 1.7;
+    overflow-x: hidden;
+    position: relative;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+
+    background:
+        linear-gradient(
+            rgba(7, 8, 13, 0.78),
+            rgba(7, 8, 13, 0.91)
+        ),
+        url("../Assets/the case file.png");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            circle at 80% 20%,
+            rgba(166, 25, 46, 0.09),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 10% 80%,
+            rgba(166, 25, 46, 0.06),
+            transparent 35%
+        );
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font-family: inherit;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+ul {
+    list-style: none;
+}
+
+::selection {
+    background: var(--burgundy);
+    color: var(--white);
+}
+
+
+/* =====================================================
+   3. REUSABLE CONTAINERS
+===================================================== */
+
+.section-container {
+    width: min(1200px, 90%);
+    margin: 0 auto;
+}
+
+section {
+    position: relative;
+    padding: 110px 0;
+}
+
+
+/* =====================================================
+   4. NAVIGATION
+===================================================== */
+
+.main-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+
+    background: rgba(11, 13, 18, 0.92);
+    backdrop-filter: blur(18px);
+
+    border-bottom: 1px solid var(--border);
+}
+
+.header-container {
+    width: min(1350px, 92%);
+    min-height: 85px;
+    margin: auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 35px;
+}
+
+
+/* LOGO */
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.logo-icon {
+    width: 43px;
+    height: 43px;
+
+    display: grid;
+    place-items: center;
+
+    background: var(--burgundy);
+    color: white;
+
+    font-size: 18px;
+    border-radius: 4px;
+
+    box-shadow: 0 0 20px var(--burgundy-glow);
+}
+
+.logo-text {
+    font-family: var(--heading-font);
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    line-height: 1.4;
+}
+
+.logo-text small {
+    display: block;
+    font-family: var(--body-font);
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: var(--burgundy);
+}
+
+
+/* NAVIGATION LINKS */
+
+.navbar {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+.navbar a {
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+    position: relative;
+    transition: var(--transition);
+}
+
+.navbar a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -9px;
+
+    width: 0;
+    height: 2px;
+
+    background: var(--burgundy);
+    transition: var(--transition);
+}
+
+.navbar a:hover,
+.navbar a.active {
+    color: var(--cream);
+}
+
+.navbar a:hover::after,
+.navbar a.active::after {
+    width: 100%;
+}
+
+
+/* HEADER BUTTON */
+
+.header-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 12px 20px;
+
+    background: var(--burgundy);
+    color: var(--white);
+
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+
+    transition: var(--transition);
+}
+
+.header-button:hover {
+    background: var(--burgundy-dark);
+    transform: translateY(-2px);
+}
+
+
+/* MOBILE MENU BUTTON */
+
+.menu-toggle {
+    display: none;
+
+    background: transparent;
+    border: 1px solid var(--border);
+
+    color: var(--cream);
+    font-size: 20px;
+
+    width: 43px;
+    height: 43px;
+
+    cursor: pointer;
+}
+
+
+/* =====================================================
+   5. HERO SECTION
+===================================================== */
+
+.hero-section {
+    min-height: 100vh;
+    padding: 150px 8% 100px;
+
+    display: flex;
+    align-items: center;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(7, 8, 13, 0.95) 0%,
+            rgba(7, 8, 13, 0.76) 48%,
+            rgba(7, 8, 13, 0.30) 100%
+        );
+
+    overflow: hidden;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+
+    background:
+        radial-gradient(
+            ellipse at 75% 45%,
+            rgba(166, 25, 46, 0.13),
+            transparent 50%
+        );
+
+    pointer-events: none;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 850px;
+
+    animation: heroReveal 1s ease both;
+}
+
+
+/* HERO LABEL */
+
+.hero-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    color: var(--burgundy);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 4px;
+
+    margin-bottom: 30px;
+}
+
+.status-dot {
+    width: 9px;
+    height: 9px;
+    background: var(--burgundy);
+    border-radius: 50%;
+
+    box-shadow: 0 0 15px var(--burgundy);
+
+    animation: pulse 2s infinite;
+}
+
+
+/* HERO HEADING */
+
+.hero-content h1 {
+    font-family: var(--heading-font);
+    font-size: clamp(55px, 8vw, 110px);
+
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: 3px;
+
+    color: var(--cream);
+}
+
+.hero-content h1 span {
+    display: block;
+    color: var(--burgundy);
+    text-shadow: 0 0 35px rgba(166, 25, 46, 0.25);
+}
+
+
+/* HERO DESCRIPTION */
+
+.hero-description {
+    max-width: 590px;
+
+    margin: 30px 0;
+
+    color: #C1C0C1;
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+
+/* HERO BUTTONS */
+
+.hero-buttons {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+
+    margin-top: 35px;
+}
+
+.primary-button,
+.secondary-button {
+    min-height: 52px;
+    padding: 14px 25px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+
+    transition: var(--transition);
+}
+
+.primary-button {
+    background: var(--burgundy);
+    color: var(--white);
+
+    box-shadow: 0 8px 30px rgba(166, 25, 46, 0.20);
+}
+
+.primary-button:hover {
+    background: var(--burgundy-dark);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 35px var(--burgundy-glow);
+}
+
+.secondary-button {
+    border: 1px solid rgba(232, 225, 213, 0.35);
+    color: var(--cream);
+}
+
+.secondary-button:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: var(--burgundy);
+}
+
+
+/* HERO BOTTOM INFO */
+
+.hero-bottom-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+
+    margin-top: 85px;
+}
+
+.hero-bottom-info span {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.hero-bottom-info i {
+    color: var(--burgundy);
+}
+
+
+/* HERO SCROLL */
+
+.hero-scroll {
+    position: absolute;
+    right: 7%;
+    bottom: 45px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.hero-scroll i {
+    color: var(--burgundy);
+    animation: scrollDown 1.5s infinite;
+}
+
+
+/* =====================================================
+   6. SECTION LABELS
+===================================================== */
+
+.section-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    color: var(--burgundy);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+
+    margin-bottom: 22px;
+}
+
+.section-label span {
+    width: 28px;
+    height: 2px;
+    background: var(--burgundy);
+}
+
+
+/* =====================================================
+   7. INTRODUCTION SECTION
+===================================================== */
+
+.introduction-section {
+    background: rgba(11, 13, 18, 0.88);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.introduction-section .section-container {
+    max-width: 900px;
+    text-align: center;
+}
+
+.introduction-section .section-label {
+    justify-content: center;
+}
+
+.introduction-section h2 {
+    font-family: var(--heading-font);
+    font-size: clamp(27px, 4vw, 45px);
+    line-height: 1.5;
+    font-weight: 600;
+}
+
+.introduction-section h2 span {
+    display: block;
+    color: var(--burgundy);
+}
+
+.introduction-section p {
+    max-width: 700px;
+    margin: 25px auto 0;
+
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 2;
+}
+
+
+/* =====================================================
+   8. FEATURED CASE
+===================================================== */
+
+.featured-section {
+    background: rgba(15, 17, 24, 0.90);
+}
+
+.section-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 25px;
+
+    margin-bottom: 45px;
+}
+
+.section-heading h2 {
+    font-family: var(--heading-font);
+    font-size: clamp(30px, 4vw, 45px);
+    font-weight: 600;
+}
+
+.case-number,
+.chapter-count {
+    color: var(--burgundy);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+
+/* FEATURED CARD */
+
+.featured-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    background: rgba(27, 32, 43, 0.94);
+
+    border: 1px solid var(--border);
+    overflow: hidden;
+
+    transition: var(--transition);
+}
+
+.featured-card:hover {
+    border-color: rgba(166, 25, 46, 0.55);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+}
+
+
+/* FEATURED IMAGE */
+
+.featured-image {
+    min-height: 430px;
+    position: relative;
+
+    background:
+        linear-gradient(
+            rgba(11, 13, 18, 0.10),
+            rgba(11, 13, 18, 0.55)
+        ),
+url("../Assets/the case file.png");
+    background-size: cover;
+    background-position: center;
+}
+
+.featured-image::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(11, 13, 18, 0.35)
+    );
+}
+
+
+/* CASE STAMP */
+
+.case-stamp {
+    position: absolute;
+    top: 30px;
+    left: 30px;
+    z-index: 2;
+
+    padding: 9px 16px;
+
+    border: 2px solid var(--burgundy);
+    color: #E6A0A9;
+
+    font-family: var(--heading-font);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+
+    transform: rotate(-7deg);
+}
+
+
+/* FEATURED CONTENT */
+
+.featured-content {
+    padding: 55px 45px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.featured-category {
+    color: var(--burgundy);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.featured-content h3 {
+    margin: 20px 0;
+
+    font-family: var(--heading-font);
+    font-size: clamp(25px, 3vw, 38px);
+    line-height: 1.4;
+}
+
+.featured-content h3 span {
+    display: block;
+    color: var(--burgundy);
+}
+
+.featured-content > p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 2;
+}
+
+.featured-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+
+    margin: 28px 0;
+}
+
+.featured-details span {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    color: var(--cream);
+    font-size: 11px;
+}
+
+.featured-details i {
+    color: var(--burgundy);
+}
+
+.featured-content .primary-button {
+    align-self: flex-start;
+}
+
+
+/* =====================================================
+   9. CHARACTERS SECTION
+===================================================== */
+
+.characters-section {
+    background: rgba(11, 13, 18, 0.92);
+}
+
+.section-heading > p {
+    max-width: 300px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+
+/* CHARACTER GRID */
+
+.characters-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+
+/* CHARACTER CARD */
+
+.character-card {
+    padding: 32px 24px;
+
+    background: rgba(27, 32, 43, 0.93);
+    border: 1px solid var(--border);
+
+    position: relative;
+    overflow: hidden;
+
+    transition: var(--transition);
+}
+
+.character-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 3px;
+
+    background: var(--burgundy);
+
+    transform: scaleX(0);
+    transform-origin: left;
+
+    transition: var(--transition);
+}
+
+.character-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(166, 25, 46, 0.5);
+
+    background: rgba(31, 35, 47, 0.98);
+}
+
+.character-card:hover::before {
+    transform: scaleX(1);
+}
+
+
+/* CHARACTER ICON */
+
+.character-icon {
+    width: 55px;
+    height: 55px;
+
+    display: grid;
+    place-items: center;
+
+    margin-bottom: 25px;
+
+    background: rgba(166, 25, 46, 0.13);
+    border: 1px solid rgba(166, 25, 46, 0.35);
+
+    color: var(--burgundy);
+    font-size: 22px;
+}
+
+.character-card h3 {
+    font-family: var(--heading-font);
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.character-card > span {
+    display: block;
+
+    color: var(--burgundy);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+
+    margin-bottom: 18px;
+}
+
+.character-card p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+
+/* =====================================================
+   10. CHAPTER LIBRARY
+===================================================== */
+
+.chapters-section {
+    background: rgba(17, 20, 29, 0.94);
+}
+
+.chapter-introduction {
+    margin-bottom: 30px;
+    padding: 30px;
+
+    background: rgba(166, 25, 46, 0.08);
+    border-left: 3px solid var(--burgundy);
+}
+
+.chapter-introduction h3 {
+    font-family: var(--heading-font);
+    font-size: 18px;
+    letter-spacing: 1px;
+
+    margin-bottom: 10px;
+}
+
+.chapter-introduction p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+
+/* CHAPTER LIST */
+
+.chapter-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.chapter-item {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+
+    padding: 23px 25px;
+
+    background: rgba(27, 32, 43, 0.95);
+    border: 1px solid var(--border);
+
+    transition: var(--transition);
+}
+
+.chapter-item:hover {
+    border-color: rgba(166, 25, 46, 0.45);
+    transform: translateX(5px);
+}
+
+
+/* CHAPTER NUMBER */
+
+.chapter-number {
+    font-family: var(--heading-font);
+    font-size: 25px;
+    font-weight: 700;
+
+    color: var(--burgundy);
+
+    min-width: 45px;
+}
+
+
+/* CHAPTER INFORMATION */
+
+.chapter-info {
+    flex: 1;
+}
+
+.chapter-info h4 {
+    font-family: var(--heading-font);
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.chapter-info p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+
+/* CHAPTER STATUS */
+
+.chapter-status {
+    color: var(--muted);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    white-space: nowrap;
+}
+
+.chapters-note {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin-top: 30px;
+
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.chapters-note i {
+    color: var(--burgundy);
+}
+
+
+/* =====================================================
+   11. ABOUT SECTION
+===================================================== */
+
+.about-section {
+    background:
+        linear-gradient(
+            rgba(11, 13, 18, 0.88),
+            rgba(11, 13, 18, 0.94)
+        );
+
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.about-content {
+    max-width: 800px;
+    margin: auto;
+    text-align: center;
+}
+
+.about-content .section-label {
+    justify-content: center;
+}
+
+.about-content h2 {
+    font-family: var(--heading-font);
+    font-size: clamp(30px, 4vw, 48px);
+    line-height: 1.5;
+
+    margin-bottom: 25px;
+}
+
+.about-content h2 span {
+    display: block;
+    color: var(--burgundy);
+}
+
+.about-content p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 2;
+    margin-bottom: 18px;
+}
+
+
+/* =====================================================
+   12. FOOTER
+===================================================== */
+
+.main-footer {
+    padding: 55px 0 25px;
+
+    background: rgba(7, 8, 13, 0.97);
+}
+
+.footer-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+
+    padding-bottom: 35px;
+    border-bottom: 1px solid var(--border);
+}
+
+.footer-content > p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+
+    padding-top: 25px;
+
+    color: #777B84;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+
+/* =====================================================
+   13. ANIMATIONS
+===================================================== */
+
+@keyframes pulse {
+    0%, 100% {
+        box-shadow: 0 0 5px var(--burgundy);
+    }
+
+    50% {
+        box-shadow: 0 0 20px var(--burgundy);
+    }
+}
+
+@keyframes scrollDown {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(8px);
+    }
+}
+
+@keyframes heroReveal {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =====================================================
+   14. RESPONSIVE DESIGN - TABLETS
+===================================================== */
+
+@media (max-width: 1000px) {
+
+    .header-container {
+        gap: 18px;
+    }
+
+    .navbar {
+        gap: 18px;
+    }
+
+    .navbar a {
+        font-size: 11px;
+    }
+
+    .header-button {
+        padding: 11px 14px;
+        font-size: 10px;
+    }
+
+    .characters-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .featured-content {
+        padding: 35px 28px;
+    }
+
+}
+
+
+/* =====================================================
+   15. RESPONSIVE DESIGN - MOBILE
+===================================================== */
+
+@media (max-width: 760px) {
+
+    section {
+        padding: 80px 0;
+    }
+
+    .header-container {
+        min-height: 75px;
+    }
+
+    .logo-text {
+        font-size: 13px;
+    }
+
+    .logo-icon {
+        width: 38px;
+        height: 38px;
+    }
+
+    .header-button {
+        display: none;
+    }
+
+    .menu-toggle {
+        display: grid;
+        place-items: center;
+    }
+
+
+    /* MOBILE NAVIGATION */
+
+    .navbar {
+        position: absolute;
+        top: 75px;
+        left: 0;
+
+        width: 100%;
+
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+
+        gap: 0;
+
+        padding: 15px 5% 25px;
+
+        background: rgba(11, 13, 18, 0.98);
+        border-bottom: 1px solid var(--border);
+    }
+
+    .navbar.active {
+        display: flex;
+    }
+
+    .navbar a {
+        padding: 14px 0;
+        font-size: 13px;
+
+        border-bottom: 1px solid var(--border);
+    }
+
+    .navbar a::after {
+        display: none;
+    }
+
+
+    /* HERO */
+
+    .hero-section {
+        min-height: 90vh;
+        padding: 140px 7% 110px;
+
+        background:
+            linear-gradient(
+                rgba(7, 8, 13, 0.83),
+                rgba(7, 8, 13, 0.90)
+            );
+    }
+
+    .hero-content h1 {
+        font-size: clamp(48px, 12vw, 75px);
+    }
+
+    .hero-label {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    .hero-description {
+        font-size: 14px;
+    }
+
+    .hero-bottom-info {
+        flex-direction: column;
+        gap: 15px;
+        margin-top: 55px;
+    }
+
+    .hero-scroll {
+        display: none;
+    }
+
+
+    /* INTRODUCTION */
+
+    .introduction-section h2 {
+        font-size: 28px;
+    }
+
+    .introduction-section p {
+        font-size: 13px;
+    }
+
+
+    /* FEATURED CASE */
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .featured-card {
+        grid-template-columns: 1fr;
+    }
+
+    .featured-image {
+        min-height: 300px;
+    }
+
+    .featured-content {
+        padding: 35px 25px;
+    }
+
+    .featured-content h3 {
+        font-size: 27px;
+    }
+
+
+    /* CHARACTERS */
+
+    .characters-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+    }
+
+    .character-card {
+        padding: 24px 17px;
+    }
+
+    .character-card h3 {
+        font-size: 14px;
+    }
+
+
+    /* CHAPTERS */
+
+    .chapter-item {
+        gap: 12px;
+        padding: 19px 15px;
+    }
+
+    .chapter-number {
+        font-size: 19px;
+        min-width: 32px;
+    }
+
+    .chapter-info h4 {
+        font-size: 12px;
+    }
+
+    .chapter-info p {
+        font-size: 10px;
+    }
+
+    .chapter-status {
+        font-size: 7px;
+        letter-spacing: 0.5px;
+    }
+
+
+    /* FOOTER */
+
+    .footer-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+}
+
+
+/* =====================================================
+   16. SMALL MOBILE SCREENS
+===================================================== */
+
+@media (max-width: 420px) {
+
+    .section-container {
+        width: 91%;
+    }
+
+    .characters-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-content h1 {
+        font-size: 45px;
+    }
+
+    .hero-buttons {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .hero-buttons a {
+        width: 100%;
+    }
+
+    .featured-details {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .chapter-status {
+        display: none;
+    }
+
+}
+
+
+/* =====================================================
+   17. ACCESSIBILITY
+===================================================== */
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--burgundy);
+    outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}
+
+
+
+/* =========================================
+   CASE DETAILS SECTION
+========================================= */
+
+.case-details-section {
+    position: relative;
+    padding: 110px 7%;
+    background:
+        radial-gradient(
+            circle at 15% 20%,
+            rgba(166, 25, 46, 0.09),
+            transparent 35%
+        ),
+        #0B0D12;
+    overflow: hidden;
+}
+
+.case-details-section .section-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* SECTION HEADING */
+
+.case-details-section .section-heading {
+    text-align: center;
+    max-width: 750px;
+    margin: 0 auto 65px;
+}
+
+.case-details-section .section-label {
+    display: inline-block;
+    color: #A6192E;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+}
+
+.case-details-section .section-heading h2 {
+    font-family: "Cinzel", serif;
+    color: #E8E1D5;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    margin-bottom: 18px;
+}
+
+.case-details-section .section-heading p {
+    color: #A5A8B0;
+    line-height: 1.8;
+}
+
+/* CASE INFORMATION CARDS */
+
+.case-information-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 75px;
+}
+
+.case-info-card {
+    background: #141821;
+    border: 1px solid rgba(232, 225, 213, 0.08);
+    padding: 28px 20px;
+    text-align: center;
+    transition: 0.3s ease;
+}
+
+.case-info-card:hover {
+    border-color: #A6192E;
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+}
+
+.case-info-card i {
+    display: block;
+    color: #A6192E;
+    font-size: 1.5rem;
+    margin-bottom: 18px;
+}
+
+.case-info-card span {
+    display: block;
+    color: #A5A8B0;
+    font-size: 0.65rem;
+    letter-spacing: 1.5px;
+    margin-bottom: 10px;
+}
+
+.case-info-card h3 {
+    color: #E8E1D5;
+    font-family: "Cinzel", serif;
+    font-size: 0.95rem;
+}
+
+/* CASE OVERVIEW */
+
+.case-overview {
+    display: grid;
+    grid-template-columns: 1.5fr 0.7fr;
+    align-items: center;
+    gap: 50px;
+    padding: 55px;
+    background: #141821;
+    border: 1px solid rgba(166, 25, 46, 0.25);
+    margin-bottom: 100px;
+    position: relative;
+}
+
+.case-subtitle {
+    color: #A6192E;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.case-overview-content h3 {
+    font-family: "Cinzel", serif;
+    color: #E8E1D5;
+    font-size: clamp(1.7rem, 4vw, 2.5rem);
+    margin: 18px 0 25px;
+}
+
+.case-overview-content p {
+    color: #A5A8B0;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 1.2rem;
+    line-height: 1.9;
+    margin-bottom: 16px;
+}
+
+/* CONFIDENTIAL STAMP */
+
+.case-overview-stamp {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.stamp-circle {
+    width: 210px;
+    height: 210px;
+    border: 3px solid rgba(166, 25, 46, 0.75);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: #A6192E;
+    transform: rotate(-12deg);
+    box-shadow:
+        0 0 0 8px rgba(166, 25, 46, 0.06),
+        inset 0 0 25px rgba(166, 25, 46, 0.08);
+}
+
+.stamp-circle strong {
+    font-family: "Cinzel", serif;
+    font-size: 3.5rem;
+    line-height: 1.2;
+}
+
+.stamp-circle span {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+/* INVESTIGATION TIMELINE */
+
+.investigation-timeline {
+    margin-bottom: 100px;
+}
+
+.case-subheading {
+    margin-bottom: 40px;
+}
+
+.case-subheading h3 {
+    font-family: "Cinzel", serif;
+    color: #E8E1D5;
+    font-size: 2rem;
+    margin: 15px 0;
+}
+
+.case-subheading p {
+    color: #A5A8B0;
+    line-height: 1.7;
+}
+
+.timeline-list {
+    border-left: 1px solid rgba(166, 25, 46, 0.55);
+    margin-left: 18px;
+}
+
+.timeline-item {
+    display: flex;
+    gap: 28px;
+    padding: 0 0 42px 30px;
+    position: relative;
+}
+
+.timeline-item::before {
+    content: "";
+    position: absolute;
+    left: -6px;
+    top: 5px;
+    width: 11px;
+    height: 11px;
+    background: #A6192E;
+    border-radius: 50%;
+    box-shadow: 0 0 15px rgba(166, 25, 46, 0.6);
+}
+
+.timeline-number {
+    color: #A6192E;
+    font-family: "Cinzel", serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.timeline-item h4 {
+    color: #E8E1D5;
+    font-family: "Cinzel", serif;
+    margin-bottom: 10px;
+}
+
+.timeline-item p {
+    color: #A5A8B0;
+    line-height: 1.8;
+    max-width: 650px;
+}
+
+/* EVIDENCE ARCHIVE */
+
+.evidence-archive {
+    margin-bottom: 65px;
+}
+
+.evidence-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.evidence-card {
+    background: #141821;
+    border: 1px solid rgba(232, 225, 213, 0.08);
+    padding: 35px 28px;
+    transition: 0.3s ease;
+}
+
+.evidence-card:hover {
+    transform: translateY(-6px);
+    border-color: #A6192E;
+    background: #1B202B;
+}
+
+.evidence-card i {
+    color: #A6192E;
+    font-size: 1.8rem;
+    margin-bottom: 25px;
+}
+
+.evidence-card h4 {
+    color: #E8E1D5;
+    font-family: "Cinzel", serif;
+    margin-bottom: 15px;
+}
+
+.evidence-card p {
+    color: #A5A8B0;
+    line-height: 1.8;
+    font-size: 0.9rem;
+    margin-bottom: 25px;
+}
+
+.evidence-card span {
+    display: inline-block;
+    color: #A6192E;
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+/* INVESTIGATION WARNING */
+
+.case-warning {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 25px 30px;
+    background: rgba(166, 25, 46, 0.08);
+    border-left: 3px solid #A6192E;
+}
+
+.case-warning i {
+    color: #A6192E;
+    font-size: 1.4rem;
+}
+
+.case-warning p {
+    color: #C5BDB2;
+    font-size: 0.85rem;
+    line-height: 1.8;
+    letter-spacing: 0.4px;
+}
+
+/* =========================================
+   CASE DETAILS RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 900px) {
+
+    .case-information-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .case-overview {
+        grid-template-columns: 1fr;
+        padding: 40px;
+    }
+
+    .stamp-circle {
+        width: 170px;
+        height: 170px;
+    }
+
+    .evidence-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .case-details-section {
+        padding: 75px 5%;
+    }
+
+    .case-information-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .case-overview {
+        padding: 28px 22px;
+    }
+
+    .case-overview-content p {
+        font-size: 1.1rem;
+    }
+
+    .evidence-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .timeline-item {
+        gap: 18px;
+        padding-left: 22px;
+    }
+
+    .case-warning {
+        align-items: flex-start;
+        padding: 20px;
+    }
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+/* =====================================
+   CASE 002 — THE LAST WITNESS
+===================================== */
+
+/* Featured case image */
+
+.case002-page .featured-image {
+    background-image:
+        linear-gradient(
+            rgba(11, 13, 18, 0.12),
+            rgba(11, 13, 18, 0.35)
+        ),
+        url("../Assets/the last witness.png");
+
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+/* Case 002 featured stamp */
+
+.case002-page .case-stamp {
+    z-index: 2;
+}
+
+/* Case 002 page background */
+
+.case002-page {
+    background-color: #0B0D12;
+}
+
+
+
+
+
+
+
+/* =====================================
+   CASE 002 — THE LAST WITNESS IMAGE
+===================================== */
+
+.featured-image.case002-image {
+    background-image:
+        linear-gradient(
+            rgba(11, 13, 18, 0.12),
+            rgba(11, 13, 18, 0.30)
+        ),
+        url("../Assets/the last witness.png") !important;
+
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+
+
+
+
+
+
+
+
+/* CASE 003 — THE CITY OF SECRETS */
+
+.featured-image.case003-image {
+    background-image:
+        linear-gradient(
+            rgba(11, 13, 18, 0.12),
+            rgba(11, 13, 18, 0.35)
+        ),
+        url("../Assets/city\ of\ chicago.png") !important;
+
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
