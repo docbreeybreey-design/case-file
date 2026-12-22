@@ -2134,7 +2134,25 @@ button:focus-visible {
 
 
 
+/* MOBILE READ CHAPTER FIX */
+@media (max-width: 760px) {
+    .chapter-item {
+        display: grid;
+        grid-template-columns: 35px 1fr;
+        gap: 12px;
+        align-items: center;
+    }
 
+    .chapter-status {
+        grid-column: 2;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 10px;
+        margin-top: 8px;
+        white-space: nowrap;
+    }
+}
 
 
 
